@@ -1,26 +1,312 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * ZapLaw — design tokens
+ * Enterprise legal aesthetic: deep midnight navy as the institutional voice,
+ * warm parchment as the surface, restrained gold for the gravitas accent.
+ * No retina-burning gradients. No saturated colours. Built to be read.
+ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Surfaces */
+  --background: oklch(0.985 0.005 85);          /* #faf7f2 warm parchment */
+  --background-alt: oklch(0.972 0.008 85);      /* slightly deeper paper for sections */
+  --foreground: oklch(0.18 0.02 260);           /* deep ink */
+  --card: oklch(1 0 0);                          /* white card on paper */
+  --card-foreground: oklch(0.18 0.02 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 260);
+
+  /* Brand */
+  --primary: oklch(0.22 0.06 260);               /* midnight navy #0d1b2e ish */
+  --primary-foreground: oklch(0.985 0.005 85);
+  --primary-hover: oklch(0.28 0.06 260);
+
+  /* Accent — emerald from the ZapLaw mark */
+  --accent: oklch(0.62 0.13 148);                /* logo green */
+  --accent-foreground: oklch(1 0 0);
+  --accent-soft: oklch(0.95 0.04 148);           /* tinted background for highlights */
+  --accent-deep: oklch(0.50 0.13 148);           /* hover/strong accent */
+
+  /* Muted greys */
+  --secondary: oklch(0.94 0.005 85);
+  --secondary-foreground: oklch(0.30 0.02 260);
+  --muted: oklch(0.94 0.005 85);
+  --muted-foreground: oklch(0.45 0.02 260);
+
+  /* Lines */
+  --border: oklch(0.90 0.006 85);
+  --border-strong: oklch(0.80 0.008 85);
+  --input: oklch(0.94 0.005 85);
+  --ring: oklch(0.22 0.06 260);
+
+  /* Status */
+  --destructive: oklch(0.55 0.18 25);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.55 0.12 150);
+
+  /* Charts */
+  --chart-1: oklch(0.22 0.06 260);
+  --chart-2: oklch(0.62 0.13 148);
+  --chart-3: oklch(0.45 0.04 220);
+  --chart-4: oklch(0.78 0.10 90);
+  --chart-5: oklch(0.50 0.04 30);
+
+  /* Sidebar */
+  --sidebar: oklch(0.18 0.02 260);
+  --sidebar-foreground: oklch(0.95 0.005 85);
+  --sidebar-primary: oklch(0.62 0.13 148);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.25 0.03 260);
+  --sidebar-accent-foreground: oklch(0.95 0.005 85);
+  --sidebar-border: oklch(0.30 0.03 260);
+  --sidebar-ring: oklch(0.62 0.13 148);
+
+  /* Type */
+  --font-sans: var(--font-outfit), "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-mono: ui-monospace, "JetBrains Mono", monospace;
+
+  /* Geometry */
+  --radius: 0.5rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Shadows tuned to look like ink on paper, not glassy SaaS */
+  --shadow-xs: 0 1px 0 0 rgb(13 27 46 / 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(13 27 46 / 0.05), 0 1px 1px 0 rgb(13 27 46 / 0.03);
+  --shadow: 0 4px 12px -2px rgb(13 27 46 / 0.06), 0 2px 4px -2px rgb(13 27 46 / 0.04);
+  --shadow-md: 0 8px 24px -6px rgb(13 27 46 / 0.08), 0 4px 8px -4px rgb(13 27 46 / 0.05);
+  --shadow-lg: 0 16px 40px -10px rgb(13 27 46 / 0.10), 0 8px 16px -6px rgb(13 27 46 / 0.06);
+  --shadow-xl: 0 24px 60px -16px rgb(13 27 46 / 0.14), 0 12px 24px -8px rgb(13 27 46 / 0.08);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-deep: var(--accent-deep);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklab, var(--ring) 30%, transparent);
+  }
+  html, body {
+    overflow-x: hidden;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv01", "cv02";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-feature-settings: "ss01", "ss02", "lnum";
+    letter-spacing: -0.012em;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 50%, transparent);
+    color: var(--foreground);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* === ZapLaw — bespoke utilities === */
+
+/* Fine paper texture — visible only on close inspection, gives the page weight */
+.bg-paper {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 25% 25%, rgb(13 27 46 / 0.012) 0%, transparent 40%),
+    radial-gradient(circle at 75% 75%, rgb(176 141 87 / 0.018) 0%, transparent 40%);
+}
+
+.bg-paper-dense {
+  background-color: var(--background-alt);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(13 27 46 / 0.02) 0 1px, transparent 1px 28px);
+}
+
+/* Court-architecture grid pattern — used behind hero/feature sections */
+.bg-grid-faint {
+  background-image:
+    linear-gradient(to right, rgb(13 27 46 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(13 27 46 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+}
+
+/* The thin gold underline — used under section eyebrows, cited references */
+.gold-underline {
+  background-image: linear-gradient(to right, var(--accent), color-mix(in oklab, var(--accent) 50%, transparent));
+  height: 1px;
+}
+
+/* Eyebrow / kicker text used above section headings */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+/* Fine ruled card — for legal-document feel */
+.card-paper {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-paper-strong {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+/* Buttons — restrained, not glossy */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  font-feature-settings: "cv01", "cv02";
+}
+
+/* Subtle ambient blob — used very sparingly behind hero */
+.ambient-glow {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: 0.5;
+  border-radius: 50%;
+}
+
+/* Small caps for legal references */
+.smallcaps {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.04em;
+}
+
+/* Animated marquee for the trust strip */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* Slow fade-in for above-the-fold reveal */
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-rise {
+  animation: fade-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Type-on cursor for hero word cycler */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  background: var(--accent);
+  margin-left: 4px;
+  vertical-align: -0.05em;
+  animation: blink 1s step-end infinite;
+}
+
+/* Scrollbar — tame */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--primary) 18%, transparent);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--primary) 32%, transparent);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+/* Focus ring — clean, accessible */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Hide scrollbars on horizontally scrollable mockup elements */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
